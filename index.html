@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto Check 360 — Vehicle Health & PDI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#07152e;--blue:#2563eb;--cyan:#38bdf8;--green:#16a34a;--ink:#0f172a;--muted:#526176;--bg:#f6f8fc}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:'Plus Jakarta Sans',Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{text-decoration:none}.wrap{width:min(1160px,90%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:#060d1f;color:#fff;padding:15px 5%;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-size:22px;font-weight:800;color:#fff}.brand span{color:var(--cyan)}
+nav{display:flex;gap:22px}nav a{color:#dbeafe;font-size:14px}
+.btn{display:inline-block;padding:12px 20px;border-radius:30px;background:var(--blue);color:#fff;font-weight:700}
+.btn.whatsapp{background:#16a34a}.hero{padding:76px 0;background:radial-gradient(circle at 85% 25%,#dbeafe,transparent 38%),linear-gradient(135deg,#fff,#f1f6ff)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:42px;align-items:center}
+.eyebrow{display:inline-block;color:#1d4ed8;background:#e8f0ff;border-radius:30px;padding:7px 14px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:clamp(36px,5vw,58px);line-height:1.12;margin:18px 0;color:#07152e;letter-spacing:-.04em}
+h1 em{color:var(--blue);font-style:normal}.hero p{font-size:17px;color:var(--muted);max-width:650px;margin-bottom:24px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}.trust{display:flex;gap:20px;flex-wrap:wrap;margin-top:28px;color:var(--muted);font-size:13px;font-weight:700}
+.audit{background:linear-gradient(145deg,#0b1630,#17345f);color:#fff;padding:28px;border-radius:24px;box-shadow:0 24px 55px #0b163033}
+.audit-top{display:flex;justify-content:space-between;gap:12px;color:#a9bbd4;font-size:12px;border-bottom:1px solid #ffffff22;padding-bottom:15px;margin-bottom:20px}
+.audit h2{font-size:21px}.score{color:#34d399;font-size:27px;font-weight:800;text-align:right}.score small{display:block;color:#a9bbd4;font-size:10px;letter-spacing:.08em}
+.audit-head{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:18px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:10px}.check{background:#ffffff12;border:1px solid #ffffff20;border-radius:12px;padding:12px;font-size:12px;display:flex;justify-content:space-between;gap:8px}.ok{color:#6ee7b7;font-weight:700;white-space:nowrap}
+section.content{padding:72px 0}.section-head{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:end;border-bottom:1px solid #cbd5e1;padding-bottom:24px;margin-bottom:30px}
+.kicker{color:#1d4ed8;text-transform:uppercase;font-size:12px;font-weight:800;letter-spacing:.1em}
+h2{font-size:clamp(27px,3vw,38px);line-height:1.2;margin-top:8px}.section-head p,.card p{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}.card{background:#fff;border:1px solid #e4eaf2;border-radius:18px;padding:26px;box-shadow:0 12px 30px #0f172a0b}.span7{grid-column:span 7}.span5{grid-column:span 5}.span4{grid-column:span 4}.card.dark{background:linear-gradient(145deg,#07152e,#17345f);color:#fff}.card.dark p{color:#d0d9e8}
+.tag{display:inline-block;background:#eaf1ff;color:#1d4ed8;padding:5px 9px;border-radius:6px;font-size:11px;font-weight:800;text-transform:uppercase;margin-bottom:12px}.dark .tag{background:#ffffff1b;color:#7dd3fc}
+.card h3{font-size:20px;margin-bottom:10px}.card p{font-size:14px;margin-bottom:12px}.card ul{list-style:none;font-size:13px}.card li{margin-top:8px}.card li:before{content:'✓';color:#10b981;font-weight:900;margin-right:9px}
+.pricing{background:#edf2f8}.prices{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.price{background:#fff;border-radius:18px;padding:24px;border:1px solid #e0e7f0;display:flex;flex-direction:column;justify-content:space-between}.price.featured{border:2px solid var(--blue);position:relative}.popular{color:#1d4ed8;font-size:11px;font-weight:800;text-transform:uppercase}.price h3{font-size:19px;margin:10px 0}.amount{font-size:34px;font-weight:800;color:#07152e}.amount small{font-size:12px;color:var(--muted);font-weight:500}.price p{font-size:13px;color:var(--muted);padding:12px 0;border-bottom:1px solid #e5eaf1}.price ul{list-style:none;font-size:13px;margin:15px 0 22px}.price li{margin:8px 0}.price li:before{content:'✓';color:#16a34a;font-weight:800;margin-right:8px}.price .btn{font-size:13px;text-align:center}
+.cta{background:linear-gradient(135deg,#07152e,#17345f);color:#fff;padding:38px;border-radius:22px;display:flex;justify-content:space-between;align-items:center;gap:25px;flex-wrap:wrap}.cta p{color:#d1dbea;max-width:650px}
+footer{background:#060d1f;color:#b7c4d8;padding:30px 5%;font-size:13px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.float{position:fixed;right:18px;bottom:18px;background:#16a34a;color:#fff;padding:13px 18px;border-radius:30px;font-weight:800;box-shadow:0 10px 25px #0003;z-index:9}
+@media(max-width:900px){.hero-grid,.section-head{grid-template-columns:1fr}.prices{grid-template-columns:repeat(2,1fr)}.span7,.span5,.span4{grid-column:span 12}nav{display:none}}
+@media(max-width:560px){.prices{grid-template-columns:1fr}.hero{padding:48px 0}.audit{padding:20px}.checks{grid-template-columns:1fr}.cta{padding:26px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="#">AUTO CHECK <span>360°</span></a><nav><a href="#">Overview</a><a href="#services">Services</a><a href="#pricing">PDI Pricing</a><a href="#book">Contact</a></nav><a class="btn whatsapp" href="https://wa.me/919056643612">WhatsApp Us</a></header>
+<main>
+<section class="hero"><div class="wrap hero-grid"><div><span class="eyebrow">Independent Vehicle Inspection & PDI</span><h1>Know Every Detail Before You <em>Drive Away.</em></h1><p>Professional on-site Pre-Delivery Inspection for brand-new showroom cars, pre-owned vehicles, SUVs and EVs. Get a detailed vehicle check and a digital inspection report.</p><div class="actions"><a class="btn" href="#pricing">View PDI Packages</a><a class="btn whatsapp" href="https://wa.me/919056643612?text=Hi%20Auto%20Check%20360%2C%20I%20want%20to%20book%20a%20vehicle%20inspection.">Book on WhatsApp</a></div><div class="trust"><span>✓ 150+ Point Checklist</span><span>✓ OBD Diagnostics</span><span>✓ Digital Report</span></div></div>
+<aside class="audit"><div class="audit-top"><strong>● SAMPLE DIGITAL PDI AUDIT</strong><span>AC360 Report</span></div><div class="audit-head"><div><h2>Vehicle Health Summary</h2><small>Illustrative sample report</small></div><div class="score">98.4%<small>SAMPLE SCORE</small></div></div><div class="checks"><div class="check">OBD Diagnostics <span class="ok">Checked</span></div><div class="check">Odometer <span class="ok">Checked</span></div><div class="check">Paint & Body <span class="ok">Checked</span></div><div class="check">Chassis <span class="ok">Checked</span></div><div class="check">Engine & Gearbox <span class="ok">Checked</span></div><div class="check">Battery <span class="ok">Checked</span></div></div></aside></div></section>
+<section class="content" id="services"><div class="wrap"><div class="section-head"><div><span class="kicker">Our inspection process</span><h2>Detailed Vehicle Checks. Clear Decisions.</h2></div><p>From showroom delivery to pre-owned car evaluation, Auto Check 360 helps you understand a vehicle's condition with a structured inspection.</p></div>
+<div class="cards"><article class="card dark span7"><span class="tag">Electronic diagnostics</span><h3>OBD Diagnostics & ECU Scan</h3><p>Electronic diagnostic scan to check available fault codes and supported vehicle data.</p><ul><li>Engine, ABS, airbag and supported control-module scan</li><li>Active and stored diagnostic trouble codes</li><li>Available live sensor data review</li></ul></article>
+<article class="card span5"><span class="tag">Body & chassis</span><h3>Paint & Structural Inspection</h3><p>Panel-by-panel visual and paint-thickness checks to help identify repainting or visible repair signs.</p><ul><li>Paint depth readings where supported</li><li>Panel gaps, glass and body condition</li><li>Underbody and visible leak inspection</li></ul></article>
+<article class="card span4"><span class="tag">New showroom cars</span><h3>Brand-New Car PDI</h3><p>Check the vehicle before registration and delivery, including accessories, condition and visible transit damage.</p></article>
+<article class="card span4"><span class="tag">Pre-owned vehicles</span><h3>Used Car Inspection</h3><p>Review mechanical condition, interior, exterior, documents presented and road-test observations where possible.</p></article>
+<article class="card span4"><span class="tag">SUV & EV</span><h3>SUV & Premium Vehicle Checks</h3><p>Vehicle-specific checks for drivetrain, electronics and EV systems, subject to equipment and vehicle compatibility.</p></article></div></div></section>
+<section class="content pricing" id="pricing"><div class="wrap"><div class="section-head"><div><span class="kicker">Transparent pricing</span><h2>Choose Your Inspection Package.</h2></div><p>Contact us with your car model and location to confirm availability and the final inspection scope.</p></div><div class="prices">
+<article class="price"><div><span class="kicker">Pre-owned cars</span><h3>Second Hand Car PDI</h3><div class="amount">₹2,000 <small>/ inspection</small></div><p>Pre-purchase and pre-delivery checks for used cars.</p><ul><li>Multi-point mechanical and body audit</li><li>OBD scan where supported</li><li>Paint and accident-sign inspection</li><li>Road-test observations where possible</li></ul></div><a class="btn whatsapp" href="https://wa.me/919056643612?text=I%20want%20to%20book%20Second%20Hand%20Car%20PDI.">Book This Package</a></article>
+<article class="price featured"><div><span class="popular">Most booked</span><h3>Brand New Car PDI</h3><div class="amount">₹2,500 <small>/ inspection</small></div><p>Showroom inspection before taking delivery.</p><ul><li>Pre-delivery condition check</li><li>OBD scan where supported</li><li>Transit damage and paint check</li><li>VIN, tyres and feature verification</li></ul></div><a class="btn whatsapp" href="https://wa.me/919056643612?text=I%20want%20to%20book%20Brand%20New%20Car%20PDI.">Book This Package</a></article>
+<article class="price"><div><span class="kicker">SUV & 4x4</span><h3>SUV Inspection</h3><div class="amount">₹3,500 <small>/ inspection</small></div><p>Expanded inspection for SUVs and suitable 4x4 vehicles.</p><ul><li>Drivetrain and suspension checks</li><li>OBD scan where supported</li><li>Underbody and chassis review</li><li>Paint and digital report</li></ul></div><a class="btn whatsapp" href="https://wa.me/919056643612?text=I%20want%20to%20book%20SUV%20Inspection.">Book This Package</a></article>
+<article class="price"><div><span class="kicker">Premium & electric</span><h3>Premium / EV Inspection</h3><div class="amount">₹4,000 <small>/ inspection</small></div><p>Specialized checks depending on vehicle and diagnostic-tool support.</p><ul><li>EV battery health check if supported</li><li>Electronic module diagnostics</li><li>ADAS and feature review where possible</li><li>Inspection report</li></ul></div><a class="btn whatsapp" href="https://wa.me/919056643612?text=I%20want%20to%20book%20Premium%20or%20EV%20Inspection.">Book This Package</a></article>
+</div></div></section>
+<section class="content" id="book"><div class="wrap"><div class="cta"><div><h2>Ready to Book Your Vehicle Inspection?</h2><p>Send your car model, inspection location and preferred date on WhatsApp. We will confirm availability and the inspection details.</p></div><a class="btn whatsapp" href="https://wa.me/919056643612?text=Hi%20Auto%20Check%20360%2C%20please%20help%20me%20schedule%20a%20vehicle%20inspection.">Chat on WhatsApp</a></div></div></section>
+</main>
+<footer><div class="wrap foot"><strong style="color:white">Auto Check 360 — Vehicle Inspection & PDI</strong><span>WhatsApp: +91 90566 43612</span></div></footer>
+<a class="float" href="https://wa.me/919056643612?text=Hi%20Auto%20Check%20360">💬 WhatsApp PDI Desk</a>
+</body></html>
